@@ -1,0 +1,29 @@
+# Health Report thresholds, keyed by the "check" name in each JSON line.
+# direction = "above": higher is worse (alert when value >= limit)
+# direction = "below": lower is worse (alert when value <= limit)
+
+[checks.disk_used]
+direction = "above"
+warning = 80
+critical = 90
+
+[checks.inodes_used]
+direction = "above"
+warning = 80
+critical = 90
+
+[checks.memory_available]
+direction = "below"
+warning = 20
+critical = 10
+
+[checks.swap_used]
+direction = "above"
+warning = 50
+critical = 80
+
+[checks.load_1m]
+direction = "above"
+warning = 2.0
+critical = 4.0
+ 

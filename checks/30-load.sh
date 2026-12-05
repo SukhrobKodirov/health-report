@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Report the 1-minute load average. Facts only: no threshholds here.
+# Report the 1-minute load average. Facts only: no thresholds here.
 set -euo pipefail
 
 emit() {
