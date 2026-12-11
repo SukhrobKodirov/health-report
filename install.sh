@@ -30,14 +30,15 @@ if [[ ! -f $SECRETS ]]; then
     exit 1
 fi
 chown root:root "$CONF_DIR" "$SECRETS"
-chmod 700 "$CONF_DIR"
+chmod 755 "$CONF_DIR"
 chmod 600 "$SECRETS"
 
-# 4. Install and start the systemd units
-install -m 644 "$SRC_DIR/systemd/health-report.service" /etc/systemd/system/
-install -m 644 "$SRC_DIR/systemd/health-report.timer" /etc/systemd/system/
-systemctl daemon-reload
-systemctl enable --now health-report.timer
+# 4. Thresholds: copy the example once; never overwrite your edited copy
+if [[ ! -f $CONF_DIR/health-report.toml ]]; then
+    install -m 644 "$SRC_DIR/config/health-report.toml.example" "$CONF_DIR/health-report.toml"
+fi
 
-echo "Installed. Timer status:"
-systemctl list-timers health-report.timer --no-pager
+# 5. Install and start the systemd units
+install -m 644 "$SRC_DIR"/systemd/*.service "$SRC_DIR"/systemd/*.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now health-report.timer health-report-alert.timer

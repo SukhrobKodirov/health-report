@@ -8,10 +8,10 @@ Type=oneshot
 User=healthreport
 Group=healthreport
 EnvironmentFile=/etc/health-report/telegram.env
-Environment=PYTHONPATH=/opt/health-report/src 
+Environment=PYTHONPATH=/opt/health-report/src
 Environment=PYTHONDONTWRITEBYTECODE=1
 WorkingDirectory=/opt/health-report
-ExecStart=/usr/bin/python3 -m healthreport --send
+ExecStart=/usr/bin/python3 -m healthreport --send --config /etc/health-report/health-report.toml
 TimeoutStartSec=120
 
 NoNewPrivileges=yes

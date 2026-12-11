@@ -1,0 +1,20 @@
+[Unit]
+Description=Health Report: alert when a check changes level
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=healthreport
+Group=healthreport
+EnvironmentFile=/etc/health-report/telegram.env
+Environment=PYTHONPATH=/opt/health-report/ServiceEnvironment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/health-report
+StateDirectory=health-report
+ExecStart=/usr/bin/python3 -m healthreport --mode alert --send --config /etc/health-report/health-report.tml --state /var/lib/health-report/state.json
+TimeoutStartSec=120
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
