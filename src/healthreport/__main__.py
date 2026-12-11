@@ -52,8 +52,8 @@ def main() -> int:
         message = format_report(results, failures, hostname, levels)
     else:
         changes = find_changes(load_state(args.state), levels)
-        save_state(args.state, levels)
         if not changes:
+            save_state(args.state, levels)
             print("no changes")
             return 1 if failures else 0
         values = {result_key(r.check, r.target): f"{r.value} {r.unit}" for r in results}
@@ -66,7 +66,9 @@ def main() -> int:
         except TelegramError as exc:
             print(f"Telegram delivery failed: {exc}", file=sys.stderr)
             return 2
-    return 1
+    if args.mode == "alert":
+        save_state(args.state, levels)
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
