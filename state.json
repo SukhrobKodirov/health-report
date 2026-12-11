@@ -1,7 +1,0 @@
-{
-  "disk_used:/": "OK",
-  "inodes_used:/": "OK",
-  "memory_available:ram": "OK",
-  "swap_used:swap": "OK",
-  "load_1m:cpu": "OK"
-}
